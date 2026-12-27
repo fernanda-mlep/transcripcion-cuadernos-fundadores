@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuadernos Fundadores — FCP 72 · C4</title>
+<link rel="stylesheet" href="styles.css">
+<script src="data.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="archive"><span class="archive-mark" aria-hidden="true">[ + ]</span><div>ARCHIVO HISTÓRICO<br>JOSÉ VIAL ARMSTRONG<small>Escuela de Arquitectura y Diseño · PUCV</small></div></div>
+  <a class="casiopea" href="https://wiki.ead.pucv.cl/FCP_72_-_C4._Ciudad_Abierta._Vestales" target="_blank" rel="noopener">IR A CASIOPEA ↗</a>
+</header>
+<main>
+  <section class="heading">
+    <nav aria-label="Ruta"><a href="https://cuadernograma.ead.pucv.cl/search">Cuadernos fundadores</a> <span> / </span> <a href="https://wiki.ead.pucv.cl/Fabio_Cruz">Fabio Cruz</a> <span> / </span> C4</nav>
+    <div class="title-row"><div><p class="eyebrow">FABIO CRUZ · 1972</p><h1>Ciudad Abierta. Vestales.</h1><p class="sub">FCP 72 – C4 <span>·</span> 79 páginas <span>·</span> Cuadernos Fundadores</p></div><div class="heading-actions"><button id="indexToggle" class="pill" aria-expanded="true">▤ &nbsp; Índice de páginas</button><button id="swap" class="pill">⇄ &nbsp; Invertir columnas</button></div></div>
+  </section>
+  <section class="workspace" id="workspace" aria-label="Visor de cuaderno">
+    <aside class="index-panel" id="indexPanel">
+      <div class="index-header"><h2>Páginas</h2><span id="indexCount"></span></div>
+      <label class="check"><input id="transcribedOnly" type="checkbox"> Solo transcritas</label>
+      <div class="thumbs" id="thumbs" aria-label="Índice de páginas"></div>
+    </aside>
+    <div class="reading">
+      <div class="navigation">
+        <div class="page-nav"><button id="prev" aria-label="Página anterior">←</button><label for="pageNumber">Página</label><input type="number" id="pageNumber" min="1" max="79" value="5"><span class="total">/ 79</span><button id="next" aria-label="Página siguiente">→</button></div>
+        <div class="nav-right"><span class="status" id="pageStatus"></span><button id="editor" class="pill">Vincular líneas</button></div>
+      </div>
+      <div class="panels" id="panels">
+        <section class="panel scan-panel" aria-label="Facsímil original">
+          <div class="panel-head"><h2>Manuscrito original</h2><span id="scanLabel" class="dim"></span></div>
+          <div class="toolbar" aria-label="Herramientas de imagen">
+            <button id="zoomOut" title="Alejar" aria-label="Alejar">−</button><output id="zoomValue">100%</output><button id="zoomIn" title="Acercar" aria-label="Acercar">+</button><div class="separator"></div>
+            <button id="fit" title="Ajustar a la ventana" aria-label="Ajustar a la ventana">⛶</button>
+            <button id="rotate" title="Girar 90 grados" aria-label="Girar 90 grados">⟳</button>
+            <button id="pan" title="Desplazar imagen" aria-label="Desplazar imagen" aria-pressed="false">✥</button>
+            <button id="full" title="Pantalla completa" aria-label="Pantalla completa">⤢</button>
+            <details class="tools"><summary>Imagen <span>⌄</span></summary><div class="dropdown"><label>Brillo <output id="brightOut">100%</output><input id="bright" type="range" min="60" max="160" value="100"></label><label>Contraste <output id="contrastOut">100%</output><input id="contrast" type="range" min="70" max="220" value="100"></label><button id="resetImage">Restaurar imagen</button></div></details>
+          </div>
+          <div class="scan-viewport" id="viewport"><div id="stage"><div id="paper"><img id="scan" alt="Página escaneada del cuaderno"><div id="markers"></div><div id="drawPreview" hidden></div></div></div></div>
+          <div class="panel-foot"><span>Archivo Histórico José Vial Armstrong</span><a id="openImage" href="#" target="_blank" rel="noopener">Abrir imagen ↗</a></div>
+        </section>
+        <section class="panel text-panel" aria-label="Transcripción diplomática">
+          <div class="panel-head"><h2>Transcripción</h2><span id="lineCount" class="dim"></span></div>
+          <div class="toolbar text-tools">
+            <button id="textSmall" aria-label="Reducir texto">A−</button><button id="textBig" aria-label="Aumentar texto">A+</button><div class="separator"></div>
+            <button id="numbers" aria-pressed="true" title="Mostrar u ocultar números de línea">Nº</button>
+            <button id="copy" title="Copiar transcripción de la página">Copiar texto</button>
+            <details class="tools"><summary>Opciones <span>⌄</span></summary><div class="dropdown"><label class="check"><input id="showMarkers" type="checkbox" checked> Mostrar vínculos al seleccionar</label><label class="check"><input id="showSuggestions" type="checkbox"> Mostrar sugerencias automáticas</label><button id="export">Exportar vínculos JSON</button><button id="import">Importar vínculos JSON</button><input id="importFile" type="file" accept=".json" hidden></div></details>
+          </div>
+          <div id="transcription" class="transcription" tabindex="0" aria-label="Texto transcrito de la página"></div>
+          <div class="panel-foot"><span id="linkStatus" role="status">Selecciona una línea para compararla.</span><a href="https://docs.google.com/document/d/1oHe7ajzYihpj71OdGN0WGOPVHELwXrpWQLpeKTqXT7w/edit?tab=t.0#heading=h.klotbdh12egy" target="_blank" rel="noopener">Documento fuente ↗</a></div>
+        </section>
+      </div>
+      <div id="editBar" class="editing" hidden><div><strong>Edición de vínculos</strong><p id="editInstruction">Selecciona una línea de la transcripción y dibuja su región sobre la imagen.</p></div><div class="edit-actions"><label class="check"><input type="checkbox" id="appendBox"> Añadir otra región</label><button id="confirmLink">Validar vínculo</button><button id="clearLink">Quitar vínculo</button><button id="finishEdit" class="dark">Terminar</button></div></div>
+      <div class="legend"><span><i class="legend-line"></i> Vínculo manual</span><span><i class="legend-line suggested"></i> Sugerencia por revisar</span><span id="coverage"></span></div>
+    </div>
+  </section>
+  <footer>Archivo Histórico José Vial Armstrong · Escuela de Arquitectura y Diseño PUCV. Prototipo de visualización · Transcripción aportada por la usuaria. <a href="https://wiki.ead.pucv.cl/FCP_72_-_C4._Ciudad_Abierta._Vestales" target="_blank" rel="noopener">Ficha y derechos de uso ↗</a></footer>
+</main>
+</body>
+</html>
